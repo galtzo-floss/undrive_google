@@ -153,8 +153,6 @@ if kettle_jem_selftest_unavailable_note
   end
 end
 
-# External gems that define tasks - add here!
-
 ### RELEASE TASKS
 # Setup stone_checksums
 begin
