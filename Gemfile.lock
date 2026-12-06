@@ -1,4 +1,15 @@
 GIT
+  remote: https://github.com/pboling/google-drive-ruby.git
+  revision: cd5ca1f80373fa7a57379f64a93d0b35c0299e99
+  branch: pboling-epub-mimetype
+  specs:
+    google_drive (3.0.7)
+      google-apis-drive_v3 (>= 0.5.0, < 1.0.0)
+      google-apis-sheets_v4 (>= 0.4.0, < 1.0.0)
+      googleauth (>= 0.5.0, < 1.0.0)
+      nokogiri (>= 1.5.3, < 2.0.0)
+
+GIT
   remote: https://github.com/pboling/rubocop-packaging.git
   revision: 3539ba858d379740d638566faee9e56b2b854145
   ref: 3539ba858d379740d638566faee9e56b2b854145
@@ -177,11 +188,6 @@ GEM
       google-apis-core (>= 0.11.0, < 2.a)
     google-apis-sheets_v4 (0.26.0)
       google-apis-core (>= 0.11.0, < 2.a)
-    google_drive (3.0.7)
-      google-apis-drive_v3 (>= 0.5.0, < 1.0.0)
-      google-apis-sheets_v4 (>= 0.4.0, < 1.0.0)
-      googleauth (>= 0.5.0, < 1.0.0)
-      nokogiri (>= 1.5.3, < 2.0.0)
     googleauth (0.17.1)
       faraday (>= 0.17.3, < 2.0)
       jwt (>= 1.4, < 3.0)
@@ -228,6 +234,8 @@ GEM
       kettle-test (~> 2.0, >= 2.0.33)
       ruby-progressbar (~> 1.13)
       tty-progressbar (~> 0.18)
+      version_gem (~> 1.1, >= 1.1.17)
+    kettle-drift (1.0.23)
       version_gem (~> 1.1, >= 1.1.17)
     kettle-family (1.3.72)
       ast-crispr (>= 7.1.11, < 9)
@@ -293,6 +301,10 @@ GEM
       simplecov-console (~> 0.9, >= 0.9.5)
       simplecov-rcov (~> 0.3, >= 0.3.7)
       simplecov_lcov_formatter (~> 0.9, >= 0.9.0)
+      version_gem (~> 1.1, >= 1.1.17)
+    kettle-sponsors (2.0.3)
+      ast-crispr (>= 7.1.22, < 9)
+      ast-crispr-markdown-markly (>= 7.1.22, < 9)
       version_gem (~> 1.1, >= 1.1.17)
     kettle-test (2.0.33)
       appraisal2 (~> 3.0, >= 3.0.6)
@@ -534,6 +546,7 @@ GEM
     ruby2_keywords (0.0.5)
     ruby_engine (2.0.3)
     ruby_version (1.0.3)
+    rubyzip (3.7.1)
     runtime_groups (0.1.6)
       version_gem (~> 1.1, >= 1.1.17)
     service_actor (3.9.4)
@@ -698,12 +711,16 @@ DEPENDENCIES
   debug (>= 1.11.1)
   erb (~> 6.0, >= 6.0.7)
   gem_bench (~> 2.0, >= 2.0.6)
-  gitmoji-regex (~> 2.0, >= 2.0.17)
+  gitmoji-regex (~> 2.0, >= 2.0.18)
+  google_drive!
   irb (~> 1.17)
   kettle-changelog (~> 1.0, >= 1.0.27)
   kettle-dev (~> 3.1, >= 3.1.43)
+  kettle-drift (~> 1.0, >= 1.0.23)
   kettle-family (~> 1.3, >= 1.3.72)
+  kettle-jem (>= 7.1.28, < 9)
   kettle-soup-cover (~> 3.0, >= 3.0.20)
+  kettle-sponsors (~> 2.0, >= 2.0.3)
   kettle-test (~> 2.0, >= 2.0.33)
   kramdown (~> 2.6, >= 2.6.1)
   kramdown-parser-gfm (~> 1.1)
@@ -722,21 +739,23 @@ DEPENDENCIES
   rubocop-packaging!
   rubocop-ruby3_1 (~> 3.0, >= 3.0.7)
   ruby-progressbar (~> 1.13)
+  rubyzip (~> 3.0)
   standard (~> 1.57, >= 1.57.0)
-  stone_checksums (~> 1.0, >= 1.0.11)
+  stone_checksums (~> 1.0, >= 1.0.12)
   stringio (>= 3.2.0)
+  tree_sitter_language_pack (~> 1.16, >= 1.16.2)
   turbo_tests2 (~> 4.0, >= 4.0.3)
   undrive_google!
   vcr (>= 4)
   webmock (>= 3)
   webrick (~> 1.9)
-  yaml-converter (~> 0.2, >= 0.2.8)
+  yaml-converter (~> 0.2, >= 0.2.9)
   yard (~> 0.9, >= 0.9.46)
   yard-fence (~> 0.9, >= 0.9.12)
   yard-junk (~> 0.1, >= 0.1.0)
   yard-lint (~> 1.15, >= 1.15.0)
   yard-relative_markdown_links (~> 0.6)
-  yard-timekeeper (~> 0.2, >= 0.2.11)
+  yard-timekeeper (~> 0.2, >= 0.2.12)
   yard-yaml (~> 0.2, >= 0.2.6)
 
 CHECKSUMS
@@ -803,7 +822,7 @@ CHECKSUMS
   google-apis-core (0.11.3) sha256=43217013b129d7d52c31ebf94146646c55f463ed25e68ad7523fb644d5a9cc97
   google-apis-drive_v3 (0.46.0) sha256=9d8b7e0268bfda445f1a5f7edeb6c6295e8ca050a74daf5677ae84e17e881800
   google-apis-sheets_v4 (0.26.0) sha256=174c91aa7bdade339345c9ba6a115aceb7907c1350e899304c84d10689699925
-  google_drive (3.0.7) sha256=68da75f5bfac109f66912db735844327446ab682ef279e9e93ec038ce4468549
+  google_drive (3.0.7)
   googleauth (0.17.1) sha256=d4a9cbce0d6b5fbb9e6f8e42c18ab44ea38594757952d94706461dabc4c28922
   hashdiff (1.3.0) sha256=0b6724b8f3fef3961acc09489b175698ce0b7fd22c9cc5aa559d280cc6b65649
   hexapdf (1.11.2) sha256=c69ea394cc1c4b291ee17cbf2707956ad975948db4f9cf7b9d9d3bfca87b5f1c
@@ -816,12 +835,14 @@ CHECKSUMS
   kettle-changelog (1.0.27) sha256=883f1861b990ba15c79144d08e9ba28cbf50cc325e6bee59e34456ab762f63e7
   kettle-deps-floor (0.1.7) sha256=8924272121c3cd66db58d3d36728278a7fd97bbb6aea2ab0be9a83d5544dfaae
   kettle-dev (3.1.43) sha256=cf7563b194a69eccbaeef7ff7683c31203d06c6186aca745a9325e012e86c6ce
+  kettle-drift (1.0.23) sha256=22c4a05cfa3b01ce305d7f0bd3df99340df44a083872f813ab9eda485022f253
   kettle-family (1.3.72) sha256=d7af8dea682f2c498676b98f991e38340f3685bff0e57231865ac97a40c48835
   kettle-gha-pins (0.3.24) sha256=0589c2509a859950c30e2f79dfa3f83483793efe8424969322a113fa8f9058ad
   kettle-jem (8.0.0) sha256=991027668560928e72a42d2c7fb8730dbbeeb122c95b54507acae90d483747b8
   kettle-ndjson (0.1.28) sha256=913c90482db22c00bf29e566decf8547a76b6328e858a30d2646281a549abcf0
   kettle-rb (0.1.25) sha256=a4c9a8846ed4716ab72050c834a6fd78209163cb9168ba5102b255f66fdad941
   kettle-soup-cover (3.0.20) sha256=9b3d5462244251fe6aa9a15ac5273f5b964808e0fc5c8378272e84ca169a4b9a
+  kettle-sponsors (2.0.3) sha256=0e3db7a0aa34bb8a5697f5ce6eda65994fd12ebc7536abcfce5a2bd2f4461a10
   kettle-test (2.0.33) sha256=02f5bf84378cbaf0d4c6eec5c62347202184b30032456224522618e2d2e482c1
   kettle-wash (0.1.18) sha256=1f303aef4648543e873f401f322913373a2bf643aa2f8287bc118531f6b91cb1
   kramdown (2.6.1) sha256=fbef3479b69c875aacb118dde77a40d6cc3a91e2c1d505a4c3f3f9e92d142641
@@ -909,6 +930,7 @@ CHECKSUMS
   ruby2_keywords (0.0.5) sha256=ffd13740c573b7301cf7a2e61fc857b2a8e3d3aff32545d6f8300d8bae10e3ef
   ruby_engine (2.0.3) sha256=ca2ae7def8cfcdc2bfb6a186d36d5d59c8b403245dc0256c3802b767fa278aaa
   ruby_version (1.0.3) sha256=5930f9950746b7e6c973184398ee364ee7440b170fef7922b9f5cdf317f1ccb5
+  rubyzip (3.7.1) sha256=483aa0f698822a290c0edf2aee6f41bc80870878cb5cd74af03b48d006c85e9e
   runtime_groups (0.1.6) sha256=ee58369ce09a0a6fd25ffcca57282a297208dc7c907cf4c576900be7996d710f
   service_actor (3.9.4) sha256=e63b523630b9a7e62959b2a90113b08d2565b5de9c148557b281ef847c9539ce
   signet (0.22.2) sha256=9c6861bb599845ea0cb05ffadd3d64c7a3b07a29bdee0f5352bcbe87b7ade21d

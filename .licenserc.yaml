@@ -6,6 +6,8 @@ dependency:
   files:
     - Gemfile.lock
   licenses:
+    - name: "httpclient"
+      license: "Ruby"
     - name: "simplecov-rcov"
       version: "0.3.7"
       license: "MIT"
