@@ -151,6 +151,16 @@ dependency_conflicts:
       modular: gemfiles/modular/injected.gemfile
       action: keep_both
       reason: "The injection floor overlaps the gemspec Stone Checksums floor."
+# Default local test bundle (root Gemfile; separate from Appraisals/CI).
+# The EPUB-capable google_drive fork and rubyzip are already evaluated in every
+# standard appraisal, but spec_helper / the unzip specs require them in the
+# root bundle too, so the locked_deps workflow (main Gemfile.lock) must resolve
+# them as well.
+test_bundle:
+  gemfiles:
+    - gemfiles/modular/google_drive.gemfile
+    - gemfiles/modular/rubyzip.gemfile
+
 # This project's identifying emoji.
 # Used as the leading emoji in the README H1 heading and in the gemspec
 # summary and description. Every gem should have its own unique emoji.
@@ -420,6 +430,12 @@ licenses:
 #   version - optional dependency version for a narrower override
 license_eye:
   dependency_licenses:
+    # httpclient (transitive via google_drive -> google-auth) ships the "ruby"
+    # license identifier, which license-eye does not map to an SPDX id.
+    # No version pin: license-eye matches by name, and a pin would silently
+    # unmatch on the next bump.
+    - name: httpclient
+      license: Ruby
     - name: simplecov-rcov
       version: 0.3.7
       license: MIT
